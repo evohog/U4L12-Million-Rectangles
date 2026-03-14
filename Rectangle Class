@@ -1,0 +1,54 @@
+public class Rectangle {
+    private int length;
+    private int width;
+    private int x;
+    private int y;
+
+    public Rectangle(int legnth, int width, int x, int y) {
+        this.length=legnth;
+        this.width=width;
+        this.x=x;
+        this.y=y;
+
+    }
+
+    public int leftSide() {
+        return x;
+    }
+    public int rightSide() {
+        return x+length;
+    }
+    public int topSide() {
+        return y;
+    }
+    public int bottomSide() {
+        return y+width;
+    }
+
+    public boolean collision(Rectangle other) {
+
+        if (this.rightSide()<other.leftSide()) {
+            return false;
+        }
+        if (this.leftSide()>other.rightSide()){
+            return false;
+        }
+        if (this.bottomSide()<other.topSide()) {
+            return false;
+        }
+        if (this.topSide()>other.bottomSide()) {
+            return false;
+        }
+
+        return true;
+        
+        
+    }
+
+
+
+
+
+
+
+}
