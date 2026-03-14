@@ -1,0 +1,37 @@
+import java.util.ArrayList;
+import java.util.Random;
+import java.text.DecimalFormat;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Rectangle og=new Rectangle(20, 10, 10, 15);
+        ArrayList<Rectangle> rectangles=new ArrayList<>();
+        Random random=new Random();
+        double collisions=0;
+
+        for (int i=0; i<1000000; i++) {
+            int length= random.nextInt(41)+10;
+            int width= random.nextInt(6)+5;
+            int x= random.nextInt(51);
+            int y= random.nextInt(51);
+
+            Rectangle randomRectangle=new Rectangle(length, width, x, y);
+            rectangles.add(randomRectangle);
+
+            if (randomRectangle.collision(og)==true) {
+                collisions++;
+            }
+
+
+        }
+        System.out.println(collisions);
+
+        double percentOfCollisions=(collisions/1000000)*100;
+        DecimalFormat  df=new DecimalFormat("#.0");
+        String roundedPercentOfCollisions=df.format(percentOfCollisions);
+        System.out.println("Percentage of Collisions: " + roundedPercentOfCollisions + "%");
+
+    }
+}
